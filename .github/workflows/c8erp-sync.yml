@@ -1,0 +1,78 @@
+
+name: C8ERP Datenbank aktualisieren
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: c8erp-database-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: C8ERP Login, Download und D1-Import
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      WEBSITE_URL: ${{ secrets.WEBSITE_URL }}
+      COMPANY_ID: ${{ secrets.COMPANY_ID }}
+      USERNAME: ${{ secrets.USERNAME }}
+      PASSWORD: ${{ secrets.PASSWORD }}
+
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_DATABASE_ID: ${{ secrets.CLOUDFLARE_DATABASE_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      HEADLESS: "true"
+      REPORT_CENTER: "报表中心"
+      INVENTORY_REPORT: "库存报表(列表)"
+      DOWNLOAD_WAIT_SECONDS: "330"
+      PAGE_READY_TIMEOUT: "120"
+      LOGIN_PAGE_TIMEOUT_SECONDS: "120"
+      LOGIN_WAIT_SECONDS: "300"
+      LOGIN_READY_TIMEOUT_SECONDS: "300"
+
+    steps:
+      - name: Projektdateien laden
+        uses: actions/checkout@v4
+
+      - name: Python installieren
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Python-Pakete installieren
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Chromium und Linux-Abhängigkeiten installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libatomic1
+          python -m playwright install --with-deps chromium
+
+      - name: Benötigte Zugangsdaten prüfen
+        run: |
+          python - <<'PY'
+          import os
+          keys = [
+              "WEBSITE_URL", "COMPANY_ID", "USERNAME",
+              "PASSWORD", "CLOUDFLARE_ACCOUNT_ID",
+              "CLOUDFLARE_DATABASE_ID", "CLOUDFLARE_API_TOKEN"
+          ]
+          missing = [key for key in keys if not os.getenv(key)]
+          if missing:
+              raise SystemExit(
+                  "Fehlende GitHub Secrets: " + ", ".join(missing)
+              )
+          print("Alle benötigten Umgebungsvariablen vorhanden.")
+          PY
+
+      - name: C8ERP Datenbank aktualisieren
+        run: python main.py
