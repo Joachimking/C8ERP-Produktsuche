@@ -1,0 +1,76 @@
+# ==========================================
+# C8ERP-Produktsuche – GitIgnore
+# ==========================================
+
+# Zugangsdaten und API-Schlüssel
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# Python-Umgebungen
+.venv/
+venv/
+env/
+ENV/
+
+# Python-Cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python-Pakete und Build-Dateien
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# C8ERP-Daten und Downloads
+data/
+downloads/
+reports/
+charts/
+screenshots/
+
+# Excel-Dateien
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+
+# Protokolle
+logs/
+*.log
+
+# Browser-Sitzungen und Cookies
+storage_state.json
+session.json
+cookies.json
+playwright-report/
+test-results/
+
+# Temporäre Dateien
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Entwicklungsumgebungen
+.idea/
+.vscode/
+
+# Lokale Datenbanken
+*.db
+*.sqlite
+*.sqlite3
