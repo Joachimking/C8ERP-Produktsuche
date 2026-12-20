@@ -52,5 +52,5 @@ if __name__ == "__main__":
             log_error("main", exc)
         except Exception:
             pass
-        print(f"FEHLER: {exc}", file=sys.stderr)
+        print(f"FEHLER bei der Synchronisierung (Typ: {type(exc).__name__}). Details nur lokal prüfen.", file=sys.stderr)
         raise SystemExit(1)
