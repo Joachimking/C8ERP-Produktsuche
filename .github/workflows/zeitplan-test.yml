@@ -1,0 +1,19 @@
+name: Automatischer Zeitplan Test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Automatischen Start überprüfen
+        run: |
+          echo "Automatischer Start funktioniert!"
+          date -u
