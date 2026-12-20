@@ -4,8 +4,7 @@ name: C8ERP Datenbank aktualisieren
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/6 * * * *"
-
+    - cron: "3-59/6 * * * *"
 permissions:
   contents: read
 
